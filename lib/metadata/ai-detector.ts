@@ -11,6 +11,13 @@ import type {
   StructuredPromptInfo,
 } from './types';
 
+type VideoPixelForensicMetrics = PixelForensicMetrics & {
+  sampledFrameCount?: number;
+  hasAudioTrack?: boolean;
+  temporalDeltaMean?: number;
+  durationSec?: number;
+};
+
 const COMMON_AI_RESOLUTIONS = new Set([
   '512x512',
   '512x768',
@@ -343,6 +350,8 @@ export function buildAiDetectionReport(params: {
 
   // 4. Geometry & Latent Grid Resolution
   if (pixelMetrics) {
+    // Video analysis may attach these fields at runtime; older shared types omit them.
+    const videoMetrics = pixelMetrics as VideoPixelForensicMetrics;
     const dimLabel = `${pixelMetrics.width}×${pixelMetrics.height}`;
     if (pixelMetrics.isAiGridResolution && !hasCameraHardwareExif) {
       signals.push({
@@ -410,12 +419,12 @@ export function buildAiDetectionReport(params: {
     }
 
     // 7. Video Multi-Frame Motion & Audio Stream Check
-    if (isVideo && typeof pixelMetrics.sampledFrameCount === 'number') {
-      const hasAudio = Boolean(pixelMetrics.hasAudioTrack);
-      const tDelta = pixelMetrics.temporalDeltaMean ?? 0;
-      const dur = pixelMetrics.durationSec ? `${pixelMetrics.durationSec.toFixed(1)}s` : '';
+    if (isVideo && typeof videoMetrics.sampledFrameCount === 'number') {
+      const hasAudio = Boolean(videoMetrics.hasAudioTrack);
+      const tDelta = videoMetrics.temporalDeltaMean ?? 0;
+      const dur = videoMetrics.durationSec ? `${videoMetrics.durationSec.toFixed(1)}s` : '';
       const audioStr = hasAudio ? 'Audio OK' : 'Silent';
-      const detail = `${pixelMetrics.sampledFrameCount} frames${dur ? ` (${dur})` : ''} · ΔL=${tDelta} · ${audioStr}`;
+      const detail = `${videoMetrics.sampledFrameCount} frames${dur ? ` (${dur})` : ''} · ΔL=${tDelta} · ${audioStr}`;
 
       if (!hasAudio && pixelMetrics.isAiGridResolution) {
         signals.push({

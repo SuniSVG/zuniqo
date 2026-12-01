@@ -85,7 +85,8 @@ export type AiSignalId =
   | 'geometry'
   | 'noise-residual'
   | 'chroma-correlation'
-  | 'encoder-tag';
+  | 'encoder-tag'
+  | 'temporal-audio';
 
 export interface AiDetectionSignal {
   id: AiSignalId;
