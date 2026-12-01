@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { Plus_Jakarta_Sans, DM_Sans, JetBrains_Mono } from 'next/font/google';
 import {
   SEO_DESCRIPTION,
   SEO_KEYWORDS,
@@ -9,27 +8,6 @@ import {
   getSiteUrl,
 } from '@/lib/seo';
 import './globals.css';
-
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ['latin', 'vietnamese'],
-  weight: ['500', '600', '700'],
-  variable: '--font-display',
-  display: 'swap',
-});
-
-const dmSans = DM_Sans({
-  subsets: ['latin', 'latin-ext'],
-  weight: ['400', '500', '600'],
-  variable: '--font-sans',
-  display: 'swap',
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-mono',
-  display: 'swap',
-});
 
 const siteUrl = getSiteUrl();
 
@@ -84,6 +62,12 @@ export const metadata: Metadata = {
 
 const EXT_GUARD_INLINE = `(function(){try{var isExt=function(s){return typeof s==='string'&&(s.indexOf('chrome-extension://')!==-1||s.indexOf('moz-extension://')!==-1);};window.addEventListener('error',function(e){if(e&&(isExt(e.filename)||(e.error&&isExt(e.error.stack)))){e.preventDefault();e.stopImmediatePropagation();}},true);window.addEventListener('unhandledrejection',function(e){var r=e&&e.reason;if(r&&isExt(r.stack)){e.preventDefault();e.stopImmediatePropagation();}},true);var patch=function(t,fb){var d=Object.getOwnPropertyDescriptor(t,'fetch');if(d&&!d.configurable)return;if(d&&(d.writable||typeof d.set==='function'))return;var g=(d&&typeof d.get==='function'&&d.get)||fb;if(typeof g!=='function')return;var ov=null;Object.defineProperty(t,'fetch',{configurable:true,enumerable:d?d.enumerable:true,get:function(){return ov||g.call(this);},set:function(fn){if(typeof fn==='function')ov=fn;}});};var wd=Object.getOwnPropertyDescriptor(window,'fetch');var pd=typeof Window!=='undefined'&&Window.prototype?Object.getOwnPropertyDescriptor(Window.prototype,'fetch'):undefined;if(pd&&!pd.set&&typeof pd.get==='function'){if(pd.configurable)patch(Window.prototype,pd.get);if(!wd||(!wd.set&&!wd.writable&&wd.configurable))patch(window,pd.get);}else if(wd&&!wd.set&&!wd.writable&&wd.configurable){patch(window,wd.get);}}catch(_){}})();`;
 
+const FONT_VARIABLES = {
+  '--font-display': '"Trebuchet MS", "Segoe UI", Arial, sans-serif',
+  '--font-sans': '"Segoe UI", Arial, "Helvetica Neue", sans-serif',
+  '--font-mono': '"Cascadia Code", Consolas, "Courier New", monospace',
+} as React.CSSProperties;
+
 export default function RootLayout({
   children,
 }: {
@@ -93,7 +77,7 @@ export default function RootLayout({
     <html
       lang="vi"
       suppressHydrationWarning
-      className={`${plusJakarta.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}
+      style={FONT_VARIABLES}
     >
       <head>
         <script
