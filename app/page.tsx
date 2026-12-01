@@ -19,21 +19,13 @@ export default function HomePage() {
         '@id': `${siteUrl}/#website`,
         url: siteUrl,
         name: SITE_NAME,
-<<<<<<< HEAD
         alternateName: ['Zuniqo Việt Nam', 'Zuniqo Clean Meta'],
-=======
-        alternateName: ['CleanMeta Việt Nam', 'Clean Meta'],
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
         inLanguage: ['vi-VN', 'en-US', 'zh-CN'],
       },
       {
         '@type': 'Organization',
         '@id': `${siteUrl}/#organization`,
-<<<<<<< HEAD
         name: 'Zuniqo Vietnam',
-=======
-        name: 'CleanMeta Vietnam',
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
         url: siteUrl,
         areaServed: 'VN',
         sameAs: [SONNESTRA_URL],
@@ -42,11 +34,7 @@ export default function HomePage() {
         '@type': 'WebApplication',
         '@id': `${siteUrl}/#webapp`,
         name: SITE_NAME,
-<<<<<<< HEAD
         alternateName: 'Zuniqo Việt Nam — Công cụ xóa metadata AI mức byte',
-=======
-        alternateName: 'CleanMeta Việt Nam — Công cụ xóa metadata AI mức byte',
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
         url: siteUrl,
         description: SEO_DESCRIPTION,
         headline: SEO_TITLE,

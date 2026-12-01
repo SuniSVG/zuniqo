@@ -98,23 +98,16 @@ export function computePixelForensicsFromImageData(
     if (maxC >= 253 || minC <= 2) clippedCount++;
   }
 
-<<<<<<< HEAD
   // Compute 3x3 Laplacian residuals, 8x8 block boundary ratio, and local gradient magnitude
-=======
-  // Compute 3x3 Laplacian residuals and local gradient magnitude
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
   const smoothResiduals: number[] = [];
   let edgeEnergySum = 0;
   let interiorCount = 0;
 
-<<<<<<< HEAD
   let blockBoundarySum = 0;
   let blockBoundaryCount = 0;
   let blockInteriorSum = 0;
   let blockInteriorCount = 0;
 
-=======
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
   let sumRG_R = 0;
   let sumRG_G = 0;
   let sumRG_RR = 0;
@@ -140,7 +133,6 @@ export function computePixelForensicsFromImageData(
       edgeEnergySum += grad;
       interiorCount++;
 
-<<<<<<< HEAD
       // 8x8 block boundary vs interior step discontinuity (only meaningful near native scale)
       const hStep = Math.abs(center - left);
       if (x % 8 === 0) {
@@ -151,8 +143,6 @@ export function computePixelForensicsFromImageData(
         blockInteriorCount++;
       }
 
-=======
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
       // Smooth regions have low structural gradient
       if (grad < 4.0) {
         smoothResiduals.push(lap);
@@ -185,7 +175,6 @@ export function computePixelForensicsFromImageData(
 
   const edgeEnergyMean = interiorCount > 0 ? edgeEnergySum / interiorCount : 0;
 
-<<<<<<< HEAD
   let blockinessRatio = 1;
   if (blockBoundaryCount > 0 && blockInteriorCount > 0) {
     const bMean = blockBoundarySum / blockBoundaryCount;
@@ -195,8 +184,6 @@ export function computePixelForensicsFromImageData(
     }
   }
 
-=======
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
   let rgResidualCorrelation = 0;
   if (corrCount > 10) {
     const meanR = sumRG_R / corrCount;
@@ -221,10 +208,7 @@ export function computePixelForensicsFromImageData(
     rgResidualCorrelation: Number(rgResidualCorrelation.toFixed(3)),
     dynamicRangeClippedRatio: Number((clippedCount / Math.max(1, n)).toFixed(3)),
     isAiGridResolution: isAiGridGeometry(originalWidth, originalHeight),
-<<<<<<< HEAD
     blockinessRatio: Number(blockinessRatio.toFixed(3)),
-=======
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
   };
 }
 
@@ -324,15 +308,9 @@ export function buildAiDetectionReport(params: {
       id: 'hardware-exif',
       direction: 'ai',
       strength: 'minor',
-<<<<<<< HEAD
       measuredValue: isVideo ? '0 camera device atoms' : '0 EXIF hardware tags',
     });
     score += isVideo ? 6 : 12;
-=======
-      measuredValue: '0 EXIF hardware tags',
-    });
-    score += 12;
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
   } else {
     signals.push({
       id: 'hardware-exif',
@@ -383,25 +361,17 @@ export function buildAiDetectionReport(params: {
       });
     }
 
-<<<<<<< HEAD
     // 5. High-frequency smooth noise residual & 8x8 DCT blockiness
     const blockNote =
       typeof pixelMetrics.blockinessRatio === 'number'
         ? ` · 8×8=${pixelMetrics.blockinessRatio}`
         : '';
-=======
-    // 5. High-frequency smooth noise residual
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
     if (pixelMetrics.smoothNoiseStd < 1.35 && pixelMetrics.edgeEnergyMean > 2.5) {
       signals.push({
         id: 'noise-residual',
         direction: 'ai',
         strength: 'moderate',
-<<<<<<< HEAD
         measuredValue: `Smooth σ=${pixelMetrics.smoothNoiseStd} · Edge=${pixelMetrics.edgeEnergyMean}${blockNote}`,
-=======
-        measuredValue: `Smooth σ=${pixelMetrics.smoothNoiseStd} · Edge=${pixelMetrics.edgeEnergyMean}`,
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
       });
       score += 14;
     } else if (pixelMetrics.smoothNoiseStd >= 2.1) {
@@ -409,11 +379,7 @@ export function buildAiDetectionReport(params: {
         id: 'noise-residual',
         direction: 'authentic',
         strength: 'minor',
-<<<<<<< HEAD
         measuredValue: `Sensor noise σ=${pixelMetrics.smoothNoiseStd} · Edge=${pixelMetrics.edgeEnergyMean}${blockNote}`,
-=======
-        measuredValue: `Sensor noise σ=${pixelMetrics.smoothNoiseStd} · Edge=${pixelMetrics.edgeEnergyMean}`,
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
       });
       score -= 8;
     } else {
@@ -421,11 +387,7 @@ export function buildAiDetectionReport(params: {
         id: 'noise-residual',
         direction: 'neutral',
         strength: 'minor',
-<<<<<<< HEAD
         measuredValue: `σ=${pixelMetrics.smoothNoiseStd} · Edge=${pixelMetrics.edgeEnergyMean}${blockNote}`,
-=======
-        measuredValue: `σ=${pixelMetrics.smoothNoiseStd} · Edge=${pixelMetrics.edgeEnergyMean}`,
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
       });
     }
 
@@ -446,7 +408,6 @@ export function buildAiDetectionReport(params: {
         measuredValue: `High-sat ${(pixelMetrics.highSaturationRatio * 100).toFixed(1)}% · R-G r=${pixelMetrics.rgResidualCorrelation}`,
       });
     }
-<<<<<<< HEAD
 
     // 7. Video Multi-Frame Motion & Audio Stream Check
     if (isVideo && typeof pixelMetrics.sampledFrameCount === 'number') {
@@ -481,8 +442,6 @@ export function buildAiDetectionReport(params: {
         });
       }
     }
-=======
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
   }
 
   const clampedScore = Math.max(2, Math.min(99, Math.round(score)));

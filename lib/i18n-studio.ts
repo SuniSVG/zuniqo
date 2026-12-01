@@ -48,16 +48,11 @@ export interface StudioTranslations {
     edgeEnergyLabel: string;
     highSatLabel: string;
     rgCorrLabel: string;
-<<<<<<< HEAD
     blockinessLabel: string;
     aiGridYes: string;
     aiGridNo: string;
     pipelineTitle: string;
     pipelineStages: [string, string, string, string, string, string];
-=======
-    aiGridYes: string;
-    aiGridNo: string;
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
     disclaimer: string;
   };
   studio: {
@@ -65,10 +60,7 @@ export interface StudioTranslations {
     title: string;
     subtitle: string;
     videoFrameNote: string;
-<<<<<<< HEAD
     videoSeekLabel: string;
-=======
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
     presetLabel: string;
     presets: Record<FilterPresetId, string>;
     brightness: string;
@@ -82,10 +74,7 @@ export interface StudioTranslations {
     recaptureToQueueBtn: string;
     downloadBtn: string;
     compareToggleAfter: string;
-<<<<<<< HEAD
     compareToggleSplit: string;
-=======
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
     compareToggleBefore: string;
     processing: string;
     cameraProfileHintOn: string;
@@ -98,19 +87,11 @@ export const STUDIO_TRANSLATIONS: Record<Locale, StudioTranslations> = {
     capturePhotoBtn: 'Chụp ảnh (Camera)',
     cameraModal: {
       title: 'Chụp ảnh trực tiếp từ Camera',
-<<<<<<< HEAD
       subtitle: 'Chọn bộ lọc màu trực tiếp và chụp ảnh sạch metadata đưa ngay vào hàng đợi Zuniqo.',
       switchCamera: 'Đổi camera',
       captureBtn: 'Chụp ảnh',
       retakeBtn: 'Chụp lại',
       usePhotoBtn: 'Đưa vào hàng đợi Zuniqo',
-=======
-      subtitle: 'Chọn bộ lọc màu trực tiếp và chụp ảnh sạch metadata đưa ngay vào hàng đợi CleanMeta.',
-      switchCamera: 'Đổi camera',
-      captureBtn: 'Chụp ảnh',
-      retakeBtn: 'Chụp lại',
-      usePhotoBtn: 'Đưa vào hàng đợi CleanMeta',
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
       closeBtn: 'Đóng',
       filterLabel: 'Bộ lọc màu trực tiếp:',
       requesting: 'Đang mở camera...',
@@ -161,20 +142,14 @@ export const STUDIO_TRANSLATIONS: Record<Locale, StudioTranslations> = {
         'noise-residual': 'Nhiễu cao tần vùng phẳng (Laplacian σ)',
         'chroma-correlation': 'Tương quan màu R-G & bão hòa cực đại',
         'encoder-tag': 'Chuỗi mã hóa phần mềm / Container tổng hợp',
-<<<<<<< HEAD
         'temporal-audio': 'Biến thiên đa khung hình & luồng âm thanh',
       },
       pixelSummaryTitle: 'Thông số phân tích tín hiệu điểm ảnh cục bộ (100% Client-Side)',
-=======
-      },
-      pixelSummaryTitle: 'Thông số phân tích tín hiệu điểm ảnh cục bộ',
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
       dimLabel: 'Kích thước gốc',
       noiseFloorLabel: 'Nhiễu vùng phẳng (σ)',
       edgeEnergyLabel: 'Năng lượng biên',
       highSatLabel: 'Tỉ lệ bão hòa cao',
       rgCorrLabel: 'Tương quan R-G',
-<<<<<<< HEAD
       blockinessLabel: 'Chỉ số khối 8×8',
       aiGridYes: 'Khớp lưới AI ×64',
       aiGridNo: 'Tỉ lệ thường',
@@ -187,10 +162,6 @@ export const STUDIO_TRANSLATIONS: Record<Locale, StudioTranslations> = {
         '5. Hợp nhất trọng số tín hiệu AI',
         '6. Tổng hợp báo cáo giám định cục bộ',
       ],
-=======
-      aiGridYes: 'Khớp lưới AI ×64',
-      aiGridNo: 'Tỉ lệ thường',
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
       disclaimer:
         'Lưu ý khoa học: Chỉ các thẻ C2PA, AIGC hoặc workflow nhúng trong tệp mới là bằng chứng chắc chắn. Các chỉ số điểm ảnh chỉ mang tính tham khảo xác suất và không thay thế kết luận pháp lý.',
     },
@@ -200,12 +171,8 @@ export const STUDIO_TRANSLATIONS: Record<Locale, StudioTranslations> = {
       subtitle:
         'Chỉnh màu theo preset phim hoặc thông số thủ công, sau đó chụp/kết xuất lại thành tệp ảnh mới sạch hoàn toàn metadata.',
       videoFrameNote:
-<<<<<<< HEAD
         'Đang lấy khung hình từ video để áp dụng bộ lọc màu và chụp thành ảnh tĩnh sạch. Kéo thanh thời gian để chọn đúng khoảnh khắc.',
       videoSeekLabel: 'Thời điểm khung hình video',
-=======
-        'Đang lấy khung hình đại diện của video để áp dụng bộ lọc màu và chụp thành ảnh tĩnh sạch.',
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
       presetLabel: 'Bộ lọc màu nhanh',
       presets: {
         original: 'Nguyên bản',
@@ -228,10 +195,7 @@ export const STUDIO_TRANSLATIONS: Record<Locale, StudioTranslations> = {
       recaptureToQueueBtn: 'Chụp lại & đưa vào hàng đợi',
       downloadBtn: 'Tải ảnh đã chỉnh',
       compareToggleAfter: 'Sau bộ lọc',
-<<<<<<< HEAD
       compareToggleSplit: 'Chia đôi',
-=======
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
       compareToggleBefore: 'Ảnh gốc',
       processing: 'Đang kết xuất...',
       cameraProfileHintOn: 'Hồ sơ EXIF máy ảnh đang bật sẽ tự động được gắn vào ảnh chụp lại.',
@@ -243,19 +207,11 @@ export const STUDIO_TRANSLATIONS: Record<Locale, StudioTranslations> = {
     capturePhotoBtn: 'Take Photo (Camera)',
     cameraModal: {
       title: 'Live Camera Photo Capture',
-<<<<<<< HEAD
       subtitle: 'Preview real-time color filters and capture a clean, metadata-free photo straight into Zuniqo.',
       switchCamera: 'Switch camera',
       captureBtn: 'Capture',
       retakeBtn: 'Retake',
       usePhotoBtn: 'Send to Zuniqo Queue',
-=======
-      subtitle: 'Preview real-time color filters and capture a clean, metadata-free photo straight into CleanMeta.',
-      switchCamera: 'Switch camera',
-      captureBtn: 'Capture',
-      retakeBtn: 'Retake',
-      usePhotoBtn: 'Send to CleanMeta Queue',
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
       closeBtn: 'Close',
       filterLabel: 'Live color filter:',
       requesting: 'Starting camera...',
@@ -306,20 +262,14 @@ export const STUDIO_TRANSLATIONS: Record<Locale, StudioTranslations> = {
         'noise-residual': 'Smooth-Region Noise Floor (Laplacian σ)',
         'chroma-correlation': 'R-G Residual Correlation & High Saturation',
         'encoder-tag': 'Synthetic Encoder / Software Muxer Tag',
-<<<<<<< HEAD
         'temporal-audio': 'Multi-Frame Motion & Audio Stream',
       },
       pixelSummaryTitle: 'Local Pixel Signal Measurements (100% Client-Side)',
-=======
-      },
-      pixelSummaryTitle: 'Local Pixel Signal Measurements',
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
       dimLabel: 'Dimensions',
       noiseFloorLabel: 'Smooth Noise (σ)',
       edgeEnergyLabel: 'Edge Energy',
       highSatLabel: 'High Saturation',
       rgCorrLabel: 'R-G Correlation',
-<<<<<<< HEAD
       blockinessLabel: '8×8 Block Ratio',
       aiGridYes: '×64 AI Grid Match',
       aiGridNo: 'Standard Ratio',
@@ -332,10 +282,6 @@ export const STUDIO_TRANSLATIONS: Record<Locale, StudioTranslations> = {
         '5. Weighted detection signal fusion',
         '6. Local forensic report built',
       ],
-=======
-      aiGridYes: '×64 AI Grid Match',
-      aiGridNo: 'Standard Ratio',
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
       disclaimer:
         'Forensic note: Only embedded C2PA, AIGC, or workflow tags provide deterministic proof. Pixel-level statistics are probabilistic indicators only.',
     },
@@ -345,12 +291,8 @@ export const STUDIO_TRANSLATIONS: Record<Locale, StudioTranslations> = {
       subtitle:
         'Grade with film presets or manual controls, then re-capture and export a clean photo free of legacy metadata.',
       videoFrameNote:
-<<<<<<< HEAD
         'Using the decoded video frame to apply color grading and capture a clean static photo. Drag the timeline slider to pick any frame.',
       videoSeekLabel: 'Video frame timestamp',
-=======
-        'Using the decoded video keyframe to apply color grading and capture a clean static photo.',
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
       presetLabel: 'Color Presets',
       presets: {
         original: 'Original',
@@ -373,10 +315,7 @@ export const STUDIO_TRANSLATIONS: Record<Locale, StudioTranslations> = {
       recaptureToQueueBtn: 'Re-capture & Add to Queue',
       downloadBtn: 'Download Filtered Photo',
       compareToggleAfter: 'Filtered',
-<<<<<<< HEAD
       compareToggleSplit: 'Split',
-=======
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
       compareToggleBefore: 'Original',
       processing: 'Rendering...',
       cameraProfileHintOn: 'Active Camera EXIF profile will be embedded into the re-captured photo.',
@@ -388,19 +327,11 @@ export const STUDIO_TRANSLATIONS: Record<Locale, StudioTranslations> = {
     capturePhotoBtn: '相机拍照',
     cameraModal: {
       title: '实时相机拍照',
-<<<<<<< HEAD
       subtitle: '支持实时套用色彩滤镜，拍摄后直接生成无旧元数据干扰的纯净照片并送入 Zuniqo 队列。',
       switchCamera: '切换摄像头',
       captureBtn: '拍照',
       retakeBtn: '重拍',
       usePhotoBtn: '添加到 Zuniqo 队列',
-=======
-      subtitle: '支持实时套用色彩滤镜，拍摄后直接生成无旧元数据干扰的纯净照片并送入 CleanMeta 队列。',
-      switchCamera: '切换摄像头',
-      captureBtn: '拍照',
-      retakeBtn: '重拍',
-      usePhotoBtn: '添加到 CleanMeta 队列',
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
       closeBtn: '关闭',
       filterLabel: '实时色彩滤镜：',
       requesting: '正在启动摄像头...',
@@ -451,20 +382,14 @@ export const STUDIO_TRANSLATIONS: Record<Locale, StudioTranslations> = {
         'noise-residual': '平滑区域高频噪声底噪 (Laplacian σ)',
         'chroma-correlation': 'R-G 通道残差相关性与高饱和占比',
         'encoder-tag': '合成编码器 / 软件封装特征',
-<<<<<<< HEAD
         'temporal-audio': '多帧时序变化与音轨检测',
       },
       pixelSummaryTitle: '本地像素信号实测数据（100% 浏览器本地）',
-=======
-      },
-      pixelSummaryTitle: '本地像素信号实测数据',
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
       dimLabel: '原始分辨率',
       noiseFloorLabel: '平滑底噪 (σ)',
       edgeEnergyLabel: '边缘能量',
       highSatLabel: '高饱和占比',
       rgCorrLabel: 'R-G 相关性',
-<<<<<<< HEAD
       blockinessLabel: '8×8 块效应比',
       aiGridYes: '匹配 ×64 AI 网格',
       aiGridNo: '常规比例',
@@ -477,10 +402,6 @@ export const STUDIO_TRANSLATIONS: Record<Locale, StudioTranslations> = {
         '5. 多维度检测信号加权融合',
         '6. 生成本地完整取证报告',
       ],
-=======
-      aiGridYes: '匹配 ×64 AI 网格',
-      aiGridNo: '常规比例',
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
       disclaimer:
         '技术提示：仅嵌入文件中的 C2PA、AIGC 或工作流字段属于确定性证据；像素统计指标仅供参考概率评估。',
     },
@@ -488,12 +409,8 @@ export const STUDIO_TRANSLATIONS: Record<Locale, StudioTranslations> = {
       tabLabel: '色彩滤镜与重拍',
       title: '色彩滤镜与照片重拍工作台',
       subtitle: '套用胶片色彩预设或手动调色，随后重新渲染/重拍导出完全不含旧元数据的纯净照片。',
-<<<<<<< HEAD
       videoFrameNote: '当前将截取视频帧用于调色并重拍导出为纯净静态照片，可拖动时间轴滑块选择任意时刻。',
       videoSeekLabel: '视频抽帧时间点',
-=======
-      videoFrameNote: '当前将截取视频代表帧用于调色并重拍导出为纯净静态照片。',
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
       presetLabel: '快速色彩预设',
       presets: {
         original: '原图',
@@ -516,10 +433,7 @@ export const STUDIO_TRANSLATIONS: Record<Locale, StudioTranslations> = {
       recaptureToQueueBtn: '重拍并加入队列',
       downloadBtn: '下载调色照片',
       compareToggleAfter: '调色后',
-<<<<<<< HEAD
       compareToggleSplit: '左右对比',
-=======
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
       compareToggleBefore: '原图',
       processing: '正在导出...',
       cameraProfileHintOn: '已开启的相机 EXIF 配置将自动写入重拍导出的照片中。',

@@ -1,11 +1,7 @@
 import { ImageResponse } from 'next/og';
 
-<<<<<<< HEAD
 export const dynamic = 'force-static';
 export const alt = 'Zuniqo — Công cụ Việt xóa metadata AI & EXIF ở mức byte';
-=======
-export const alt = 'CleanMeta — Công cụ Việt xóa metadata AI & EXIF ở mức byte';
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
 export const size = {
   width: 1200,
   height: 630,
@@ -52,17 +48,10 @@ export default function OpenGraphImage() {
                 fontWeight: 700,
               }}
             >
-<<<<<<< HEAD
               ZQ
             </div>
             <div style={{ fontSize: 32, fontWeight: 700, letterSpacing: '-0.02em' }}>
               Zuniqo
-=======
-              CM
-            </div>
-            <div style={{ fontSize: 32, fontWeight: 700, letterSpacing: '-0.02em' }}>
-              CleanMeta
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
             </div>
           </div>
 

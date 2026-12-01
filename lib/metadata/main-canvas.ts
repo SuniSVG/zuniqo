@@ -73,7 +73,6 @@ export async function stripImageViaMainCanvas(
   }
 }
 
-<<<<<<< HEAD
 type VideoAudioProbe = HTMLVideoElement & {
   mozHasAudio?: boolean;
   webkitAudioDecodedByteCount?: number;
@@ -120,17 +119,12 @@ function meanFrameDiff(prev: Uint8ClampedArray, curr: Uint8ClampedArray): number
 /**
  * Samples up to 3 keyframes across a video Blob on the main thread to measure
  * pixel forensics, 8x8 blockiness, temporal delta, and audio stream presence.
-=======
-/**
- * Extracts a keyframe from a video Blob on the main thread to measure pixel geometry & forensics.
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
  */
 export async function analyzeVideoFrameOnMainThread(
   videoBlob: Blob
 ): Promise<PixelForensicMetrics | undefined> {
   const url = URL.createObjectURL(videoBlob);
   try {
-<<<<<<< HEAD
     const video = document.createElement('video') as VideoAudioProbe;
     video.muted = true;
     video.playsInline = true;
@@ -138,15 +132,6 @@ export async function analyzeVideoFrameOnMainThread(
 
     await new Promise<void>((resolve, reject) => {
       const timer = setTimeout(() => reject(new Error('timeout')), 3500);
-=======
-    const video = document.createElement('video');
-    video.muted = true;
-    video.playsInline = true;
-    video.preload = 'metadata';
-
-    await new Promise<void>((resolve, reject) => {
-      const timer = setTimeout(() => reject(new Error('timeout')), 3000);
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
       video.onloadeddata = () => {
         clearTimeout(timer);
         resolve();
@@ -169,7 +154,6 @@ export async function analyzeVideoFrameOnMainThread(
     const canvas = document.createElement('canvas');
     canvas.width = sw;
     canvas.height = sh;
-<<<<<<< HEAD
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
     if (!ctx) return undefined;
 
@@ -225,13 +209,6 @@ export async function analyzeVideoFrameOnMainThread(
       hasAudioTrack,
       durationSec: Number(duration.toFixed(2)),
     };
-=======
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return undefined;
-    ctx.drawImage(video, 0, 0, sw, sh);
-    const imgData = ctx.getImageData(0, 0, sw, sh);
-    return computePixelForensicsFromImageData(imgData.data, sw, sh, origW, origH);
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
   } catch {
     return undefined;
   } finally {
