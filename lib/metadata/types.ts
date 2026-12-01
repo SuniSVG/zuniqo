@@ -107,6 +107,12 @@ export interface PixelForensicMetrics {
   dynamicRangeClippedRatio: number;
   isAiGridResolution: boolean;
   blockinessRatio: number;
+
+  /** Additional metrics populated when analyzing video files. */
+  sampledFrameCount?: number;
+  temporalDeltaMean?: number;
+  hasAudioTrack?: boolean;
+  durationSec?: number;
 }
 
 export interface AiDetectionReport {
