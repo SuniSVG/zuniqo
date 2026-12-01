@@ -10,6 +10,10 @@
     "clean": "next clean"
   },
   "dependencies": {
+<<<<<<< HEAD
+=======
+    "@google/genai": "^2.4.0",
+>>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
     "@hookform/resolvers": "^5.2.1",
     "autoprefixer": "^10.4.21",
     "class-variance-authority": "^0.7.1",

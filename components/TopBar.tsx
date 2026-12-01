@@ -16,7 +16,11 @@ export function TopBar({ onPickFiles, t }: TopBarProps) {
           href="#"
           className="text-lg font-display font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0"
         >
+<<<<<<< HEAD
           Zuniqo
+=======
+          CleanMeta
+>>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
         </a>
 
         <nav

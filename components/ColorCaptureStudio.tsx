@@ -23,8 +23,11 @@ interface ColorCaptureStudioProps {
   t: StudioTranslations['studio'];
 }
 
+<<<<<<< HEAD
 type PreviewViewMode = 'after' | 'split' | 'before';
 
+=======
+>>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
 const PRESET_ORDER: FilterPresetId[] = [
   'original',
   'portra',
@@ -45,6 +48,7 @@ export function ColorCaptureStudio({
   t,
 }: ColorCaptureStudioProps) {
   const [config, setConfig] = useState<ColorFilterConfig>(() => createDefaultFilterConfig());
+<<<<<<< HEAD
   const [viewMode, setViewMode] = useState<PreviewViewMode>('after');
   const [splitPercent, setSplitPercent] = useState(50);
   const [isExporting, setIsExporting] = useState(false);
@@ -60,21 +64,40 @@ export function ColorCaptureStudio({
   const videoElementRef = useRef<HTMLVideoElement | null>(null);
 
   // Load source image or video element into refs inside async media callbacks
+=======
+  const [compareBefore, setCompareBefore] = useState(false);
+  const [isExporting, setIsExporting] = useState(false);
+  const [sourceSize, setSourceSize] = useState<{ w: number; h: number }>({ w: 0, h: 0 });
+
+  const previewCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const sourceImageRef = useRef<HTMLImageElement | null>(null);
+  const sourceVideoCanvasRef = useRef<HTMLCanvasElement | null>(null);
+
+  // Load source image or video keyframe into ref inside async media callbacks
+>>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
   useEffect(() => {
     let cancelled = false;
     const url = URL.createObjectURL(sourceBlob);
     sourceImageRef.current = null;
     sourceVideoCanvasRef.current = null;
+<<<<<<< HEAD
     videoElementRef.current = null;
+=======
+>>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
 
     if (isVideo) {
       const video = document.createElement('video');
       video.muted = true;
       video.playsInline = true;
+<<<<<<< HEAD
       video.preload = 'auto';
       videoElementRef.current = video;
 
       const drawCurrentVideoFrame = () => {
+=======
+      video.preload = 'metadata';
+      video.onloadeddata = () => {
+>>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
         if (cancelled) return;
         const w = video.videoWidth;
         const h = video.videoHeight;
@@ -86,6 +109,7 @@ export function ColorCaptureStudio({
           if (ctx) {
             ctx.drawImage(video, 0, 0, w, h);
             sourceVideoCanvasRef.current = frameCanvas;
+<<<<<<< HEAD
             const dur = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : 0;
             setVideoDuration(dur);
             setSourceSize({ w, h });
@@ -96,6 +120,12 @@ export function ColorCaptureStudio({
 
       video.onloadeddata = drawCurrentVideoFrame;
       video.onseeked = drawCurrentVideoFrame;
+=======
+            setSourceSize({ w, h });
+          }
+        }
+      };
+>>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
       video.src = url;
     } else {
       const img = new Image();
@@ -104,20 +134,28 @@ export function ColorCaptureStudio({
         const w = img.naturalWidth || img.width;
         const h = img.naturalHeight || img.height;
         sourceImageRef.current = img;
+<<<<<<< HEAD
         setVideoDuration(0);
         setSourceSize({ w, h });
         setFrameRevision((r) => r + 1);
+=======
+        setSourceSize({ w, h });
+>>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
       };
       img.src = url;
     }
 
     return () => {
       cancelled = true;
+<<<<<<< HEAD
       videoElementRef.current = null;
+=======
+>>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
       URL.revokeObjectURL(url);
     };
   }, [sourceBlob, isVideo]);
 
+<<<<<<< HEAD
   // Re-render preview canvases whenever filter config, view mode, or source frame updates
   useEffect(() => {
     const afterCanvas = previewCanvasRef.current;
@@ -141,6 +179,18 @@ export function ColorCaptureStudio({
       v.currentTime = Math.max(0, Math.min(v.duration, nextSec));
     }
   };
+=======
+  // Re-render preview canvas whenever filter config, compare toggle, or loaded media updates
+  useEffect(() => {
+    const canvas = previewCanvasRef.current;
+    const src = isVideo ? sourceVideoCanvasRef.current : sourceImageRef.current;
+    const { w, h } = sourceSize;
+    if (!canvas || !src || w <= 0 || h <= 0) return;
+
+    const effectiveConfig = compareBefore ? createDefaultFilterConfig() : config;
+    renderFilteredFrameToCanvas(src, w, h, canvas, effectiveConfig, 780);
+  }, [config, compareBefore, isVideo, sourceSize]);
+>>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
 
   const applyPreset = (presetId: FilterPresetId) => {
     const p = COLOR_FILTER_PRESETS[presetId];
@@ -241,6 +291,7 @@ export function ColorCaptureStudio({
       </div>
 
       {isVideo && (
+<<<<<<< HEAD
         <div className="bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 space-y-2">
           <p className="text-xs text-slate-600">{t.videoFrameNote}</p>
           {videoDuration > 0.1 && (
@@ -269,21 +320,39 @@ export function ColorCaptureStudio({
         {/* Left Live Canvas Preview + Split Compare */}
         <div className="lg:col-span-7 space-y-3">
           <div className="flex items-center justify-between gap-2">
+=======
+        <p className="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2">
+          {t.videoFrameNote}
+        </p>
+      )}
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        {/* Left Live Canvas Preview */}
+        <div className="lg:col-span-7 space-y-3">
+          <div className="flex items-center justify-between">
+>>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
             <span className="text-xs font-medium text-slate-600 tabular-nums">
               {sourceSize.w > 0 ? `${sourceSize.w} × ${sourceSize.h} px` : '—'}
             </span>
             <div className="inline-flex items-center p-0.5 bg-slate-100 rounded-md">
               <button
                 type="button"
+<<<<<<< HEAD
                 onClick={() => setViewMode('after')}
                 className={`px-2.5 py-1 text-xs font-medium rounded transition-colors cursor-pointer ${
                   viewMode === 'after' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600'
+=======
+                onClick={() => setCompareBefore(false)}
+                className={`px-2.5 py-1 text-xs font-medium rounded transition-colors cursor-pointer ${
+                  !compareBefore ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600'
+>>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
                 }`}
               >
                 {t.compareToggleAfter}
               </button>
               <button
                 type="button"
+<<<<<<< HEAD
                 onClick={() => setViewMode('split')}
                 className={`px-2.5 py-1 text-xs font-medium rounded transition-colors cursor-pointer ${
                   viewMode === 'split' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600'
@@ -296,6 +365,11 @@ export function ColorCaptureStudio({
                 onClick={() => setViewMode('before')}
                 className={`px-2.5 py-1 text-xs font-medium rounded transition-colors cursor-pointer ${
                   viewMode === 'before' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600'
+=======
+                onClick={() => setCompareBefore(true)}
+                className={`px-2.5 py-1 text-xs font-medium rounded transition-colors cursor-pointer ${
+                  compareBefore ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600'
+>>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
                 }`}
               >
                 {t.compareToggleBefore}
@@ -304,6 +378,7 @@ export function ColorCaptureStudio({
           </div>
 
           <div className="bg-slate-100 border border-slate-200 rounded-lg p-3 flex items-center justify-center min-h-[260px] max-h-[420px] overflow-hidden">
+<<<<<<< HEAD
             <div className="relative inline-flex items-center justify-center max-w-full max-h-[380px]">
               <canvas
                 ref={previewCanvasRef}
@@ -342,6 +417,14 @@ export function ColorCaptureStudio({
             </div>
           )}
 
+=======
+            <canvas
+              ref={previewCanvasRef}
+              className="max-w-full max-h-[380px] object-contain rounded"
+            />
+          </div>
+
+>>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
           <p className="text-xs text-slate-500">
             {cameraProfile?.enabled ? t.cameraProfileHintOn : t.cameraProfileHintOff}
           </p>

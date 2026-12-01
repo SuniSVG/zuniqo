@@ -180,7 +180,11 @@ export function ForensicWorkspace({
       const url = URL.createObjectURL(zipBlob);
       const link = document.createElement('a');
       link.href = url;
+<<<<<<< HEAD
       link.download = `zuniqo_batch_${doneItems.length}_files.zip`;
+=======
+      link.download = `cleanmeta_batch_${doneItems.length}_files.zip`;
+>>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -969,6 +973,7 @@ export function ForensicWorkspace({
                   </div>
                 </div>
 
+<<<<<<< HEAD
                 {/* 6-Stage Client-Side Forensic Pipeline */}
                 <div className="space-y-2">
                   <p className="text-xs font-semibold text-slate-700">{studioT.detector.pipelineTitle}</p>
@@ -985,6 +990,8 @@ export function ForensicWorkspace({
                   </div>
                 </div>
 
+=======
+>>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
                 <div className="overflow-x-auto border border-slate-200 rounded-lg">
                   <table className="w-full text-left border-collapse text-xs">
                     <thead>
@@ -1037,7 +1044,11 @@ export function ForensicWorkspace({
                     <p className="text-xs font-semibold text-slate-800">
                       {studioT.detector.pixelSummaryTitle}
                     </p>
+<<<<<<< HEAD
                     <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 border border-slate-200 rounded-lg bg-slate-50/50">
+=======
+                    <div className="grid grid-cols-2 sm:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 border border-slate-200 rounded-lg bg-slate-50/50">
+>>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
                       <div className="p-3">
                         <span className="text-xs text-slate-500 block">
                           {studioT.detector.dimLabel}
@@ -1084,6 +1095,7 @@ export function ForensicWorkspace({
                           {report.aiDetection.pixelMetrics.rgResidualCorrelation}
                         </span>
                       </div>
+<<<<<<< HEAD
                       <div className="p-3">
                         <span className="text-xs text-slate-500 block">
                           {studioT.detector.blockinessLabel}
@@ -1092,6 +1104,8 @@ export function ForensicWorkspace({
                           {report.aiDetection.pixelMetrics.blockinessRatio ?? 1}
                         </span>
                       </div>
+=======
+>>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
                     </div>
                   </div>
                 )}

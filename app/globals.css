@@ -1,9 +1,15 @@
 @import "tailwindcss";
 
 @theme inline {
+<<<<<<< HEAD
   --font-sans: var(--font-sans), var(--font-display), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+=======
+  --font-sans: var(--font-sans-custom), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-custom), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-custom), ui-monospace, SFMono-Regular, monospace;
+>>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
 }
 
 html {
@@ -12,4 +18,8 @@ html {
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4

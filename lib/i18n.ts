@@ -461,7 +461,11 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       faqs: SEO_FAQ_VI,
     },
     footer: {
+<<<<<<< HEAD
       left: 'Zuniqo · Công cụ Việt xử lý nhị phân cục bộ',
+=======
+      left: 'CleanMeta · Công cụ Việt xử lý nhị phân cục bộ',
+>>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
       partnerLabel: 'Tạo video AI tại',
       right: 'Không tải lên máy chủ · JPEG, PNG, WebP, GIF, MP4, MOV, WebM, MKV',
     },
@@ -469,7 +473,11 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
 
   en: {
     langName: 'English',
+<<<<<<< HEAD
     docTitle: 'Zuniqo — Byte-Level AI Metadata & EXIF Stripper (Vietnam)',
+=======
+    docTitle: 'CleanMeta — Byte-Level AI Metadata & EXIF Stripper (Vietnam)',
+>>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
     nav: {
       inspector: 'Inspector',
       formats: 'Formats',
@@ -748,8 +756,13 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       s5Title: '05. Frequently Asked Questions (FAQ)',
       faqs: [
         {
+<<<<<<< HEAD
           q: 'What is Zuniqo and are my files uploaded to a server?',
           a: 'Zuniqo is a Vietnamese-built metadata inspection and stripping utility that runs 100% locally inside a browser Web Worker. Your images and videos never leave your device.',
+=======
+          q: 'What is CleanMeta and are my files uploaded to a server?',
+          a: 'CleanMeta is a Vietnamese-built metadata inspection and stripping utility that runs 100% locally inside a browser Web Worker. Your images and videos never leave your device.',
+>>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
         },
         {
           q: 'Which AI generators and metadata formats are detected?',
@@ -766,7 +779,11 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       ],
     },
     footer: {
+<<<<<<< HEAD
       left: 'Zuniqo · Built in Vietnam · Local binary processing',
+=======
+      left: 'CleanMeta · Built in Vietnam · Local binary processing',
+>>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
       partnerLabel: 'Create AI videos at',
       right: 'Zero uploads · JPEG, PNG, WebP, GIF, MP4, MOV, WebM, MKV',
     },
@@ -774,7 +791,11 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
 
   zh: {
     langName: '中文',
+<<<<<<< HEAD
     docTitle: 'Zuniqo — 字节级 AI 元数据检测与无损清除工具',
+=======
+    docTitle: 'CleanMeta — 字节级 AI 元数据检测与无损清除工具',
+>>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
     nav: {
       inspector: '检测器',
       formats: '格式结构',
@@ -1048,8 +1069,13 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       s5Title: '05. 常见问题 (FAQ)',
       faqs: [
         {
+<<<<<<< HEAD
           q: '什么是 Zuniqo？文件会上传到服务器吗？',
           a: 'Zuniqo 是由越南工程师团队开发的字节级元数据检测与清理工具，所有解析和移除操作均在浏览器 Web Worker 本地完成，图片与视频绝不会上传服务器。',
+=======
+          q: '什么是 CleanMeta？文件会上传到服务器吗？',
+          a: 'CleanMeta 是由越南工程师团队开发的字节级元数据检测与清理工具，所有解析和移除操作均在浏览器 Web Worker 本地完成，图片与视频绝不会上传服务器。',
+>>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
         },
         {
           q: '支持识别和清理哪些 AI 平台的元数据？',
@@ -1066,7 +1092,11 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       ],
     },
     footer: {
+<<<<<<< HEAD
       left: 'Zuniqo · 越南团队开发 · 浏览器本地二进制处理',
+=======
+      left: 'CleanMeta · 越南团队开发 · 浏览器本地二进制处理',
+>>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
       partnerLabel: 'AI 视频创作：',
       right: '不上传服务器 · JPEG, PNG, WebP, GIF, MP4, MOV, WebM, MKV',
     },
