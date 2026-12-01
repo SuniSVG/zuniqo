@@ -85,12 +85,7 @@ export type AiSignalId =
   | 'geometry'
   | 'noise-residual'
   | 'chroma-correlation'
-<<<<<<< HEAD
-  | 'encoder-tag'
-  | 'temporal-audio';
-=======
   | 'encoder-tag';
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
 
 export interface AiDetectionSignal {
   id: AiSignalId;
@@ -110,14 +105,6 @@ export interface PixelForensicMetrics {
   rgResidualCorrelation: number;
   dynamicRangeClippedRatio: number;
   isAiGridResolution: boolean;
-<<<<<<< HEAD
-  blockinessRatio?: number;
-  sampledFrameCount?: number;
-  temporalDeltaMean?: number;
-  hasAudioTrack?: boolean;
-  durationSec?: number;
-=======
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
 }
 
 export interface AiDetectionReport {

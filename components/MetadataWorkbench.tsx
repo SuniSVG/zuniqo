@@ -31,13 +31,8 @@ import { injectCameraMetadataToCleanedBlob } from '@/lib/metadata/exif-xmp-build
 import { parseExifTagsSafe } from '@/lib/metadata/exifr-helper';
 import type { ProcessOptions, ProcessReport, WorkerResponse } from '@/lib/metadata/types';
 
-<<<<<<< HEAD
-const LOCALE_STORAGE_KEY = 'zuniqo_locale';
-const LOCALE_EVENT = 'zuniqo-locale';
-=======
 const LOCALE_STORAGE_KEY = 'cleanmeta_locale';
 const LOCALE_EVENT = 'cleanmeta-locale';
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
 
 function subscribeLocale(callback: () => void) {
   window.addEventListener('storage', callback);
