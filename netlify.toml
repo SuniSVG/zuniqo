@@ -1,16 +1,9 @@
 [build]
   command = "npm run build"
-<<<<<<< HEAD
-  publish = "out"
-=======
   publish = ".next"
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
 
 [build.environment]
   NODE_VERSION = "20"
 
-<<<<<<< HEAD
-=======
 [[plugins]]
   package = "@netlify/plugin-nextjs"
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4

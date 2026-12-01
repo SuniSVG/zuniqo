@@ -1,11 +1,5 @@
 import type { Metadata } from 'next';
-<<<<<<< HEAD
 import { Plus_Jakarta_Sans, DM_Sans, JetBrains_Mono } from 'next/font/google';
-=======
-import Script from 'next/script';
-import { DM_Sans, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
-
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
 import {
   SEO_DESCRIPTION,
   SEO_KEYWORDS,
@@ -14,44 +8,26 @@ import {
   SONNESTRA_URL,
   getSiteUrl,
 } from '@/lib/seo';
-<<<<<<< HEAD
 import './globals.css';
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ['latin', 'vietnamese'],
   weight: ['500', '600', '700'],
   variable: '--font-display',
-=======
-
-import './globals.css';
-
-// Google Fonts được tải lúc build (next/font tự host file, không request từ trình duyệt)
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ['latin', 'vietnamese'],
-  variable: '--font-display-custom',
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
   display: 'swap',
 });
 
 const dmSans = DM_Sans({
   subsets: ['latin', 'latin-ext'],
-<<<<<<< HEAD
   weight: ['400', '500', '600'],
   variable: '--font-sans',
-=======
-  variable: '--font-sans-custom',
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
   display: 'swap',
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin', 'vietnamese'],
-<<<<<<< HEAD
   weight: ['400', '500', '600'],
   variable: '--font-mono',
-=======
-  variable: '--font-mono-custom',
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
   display: 'swap',
 });
 
@@ -66,15 +42,9 @@ export const metadata: Metadata = {
   description: SEO_DESCRIPTION,
   applicationName: SITE_NAME,
   keywords: SEO_KEYWORDS,
-<<<<<<< HEAD
   authors: [{ name: 'Zuniqo Vietnam', url: SONNESTRA_URL }],
   creator: 'Zuniqo Vietnam',
   publisher: 'Zuniqo Vietnam',
-=======
-  authors: [{ name: 'CleanMeta Vietnam', url: SONNESTRA_URL }],
-  creator: 'CleanMeta Vietnam',
-  publisher: 'CleanMeta Vietnam',
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
   category: 'utilities',
   alternates: {
     canonical: '/',
@@ -112,11 +82,7 @@ export const metadata: Metadata = {
   },
 };
 
-<<<<<<< HEAD
 const EXT_GUARD_INLINE = `(function(){try{var isExt=function(s){return typeof s==='string'&&(s.indexOf('chrome-extension://')!==-1||s.indexOf('moz-extension://')!==-1);};window.addEventListener('error',function(e){if(e&&(isExt(e.filename)||(e.error&&isExt(e.error.stack)))){e.preventDefault();e.stopImmediatePropagation();}},true);window.addEventListener('unhandledrejection',function(e){var r=e&&e.reason;if(r&&isExt(r.stack)){e.preventDefault();e.stopImmediatePropagation();}},true);var patch=function(t,fb){var d=Object.getOwnPropertyDescriptor(t,'fetch');if(d&&!d.configurable)return;if(d&&(d.writable||typeof d.set==='function'))return;var g=(d&&typeof d.get==='function'&&d.get)||fb;if(typeof g!=='function')return;var ov=null;Object.defineProperty(t,'fetch',{configurable:true,enumerable:d?d.enumerable:true,get:function(){return ov||g.call(this);},set:function(fn){if(typeof fn==='function')ov=fn;}});};var wd=Object.getOwnPropertyDescriptor(window,'fetch');var pd=typeof Window!=='undefined'&&Window.prototype?Object.getOwnPropertyDescriptor(Window.prototype,'fetch'):undefined;if(pd&&!pd.set&&typeof pd.get==='function'){if(pd.configurable)patch(Window.prototype,pd.get);if(!wd||(!wd.set&&!wd.writable&&wd.configurable))patch(window,pd.get);}else if(wd&&!wd.set&&!wd.writable&&wd.configurable){patch(window,wd.get);}}catch(_){}})();`;
-=======
-const EXT_GUARD_INLINE = `(function(){try{var isExt=function(s){return typeof s==='string'&&(s.indexOf('chrome-extension://')!==-1||s.indexOf('moz-extension://')!==-1);};window.addEventListener('error',function(e){if(e&&(isExt(e.filename)||(e.error&&isExt(e.error.stack)))){e.preventDefault();e.stopImmediatePropagation();}},true);var patch=function(t,fb){var d=Object.getOwnPropertyDescriptor(t,'fetch');if(d&&!d.configurable)return;if(d&&(d.writable||typeof d.set==='function'))return;var g=(d&&typeof d.get==='function'&&d.get)||fb;if(typeof g!=='function')return;var ov=null;Object.defineProperty(t,'fetch',{configurable:true,enumerable:d?d.enumerable:true,get:function(){return ov||g.call(this);},set:function(fn){if(typeof fn==='function')ov=fn;}});};var wd=Object.getOwnPropertyDescriptor(window,'fetch');var pd=typeof Window!=='undefined'&&Window.prototype?Object.getOwnPropertyDescriptor(Window.prototype,'fetch'):undefined;if(pd&&!pd.set&&typeof pd.get==='function'){if(pd.configurable)patch(Window.prototype,pd.get);if(!wd||(!wd.set&&!wd.writable&&wd.configurable))patch(window,pd.get);}else if(wd&&!wd.set&&!wd.writable&&wd.configurable){patch(window,wd.get);}}catch(_){}})();`;
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
 
 export default function RootLayout({
   children,
@@ -126,7 +92,6 @@ export default function RootLayout({
   return (
     <html
       lang="vi"
-<<<<<<< HEAD
       suppressHydrationWarning
       className={`${plusJakarta.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}
     >
@@ -136,18 +101,6 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: EXT_GUARD_INLINE }}
         />
       </head>
-=======
-      className={`${plusJakarta.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}
-    >
-      <head>
-        <Script
-          id="ext-guard"
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{ __html: EXT_GUARD_INLINE }}
-        />
-      </head>
-
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
       <body
         className="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-blue-600/15 selection:text-blue-900"
         suppressHydrationWarning
@@ -156,8 +109,4 @@ export default function RootLayout({
       </body>
     </html>
   );
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4

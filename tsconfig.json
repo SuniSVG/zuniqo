@@ -1,7 +1,3 @@
-<<<<<<< HEAD
-=======
-
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
 {
   "compilerOptions": {
     "target": "ES2017",
@@ -23,17 +19,12 @@
         "name": "next"
       }
     ],
-<<<<<<< HEAD
     "baseUrl": ".",
-=======
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
+    "ignoreDeprecations": "6.0",
     "paths": {
       "@/*": ["./*"]
     }
   },
-<<<<<<< HEAD
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
-=======
   "include": [
     "next-env.d.ts",
     "global.d.ts",
@@ -41,6 +32,5 @@
     "**/*.tsx",
     ".next/types/**/*.ts"
   ],
->>>>>>> 2874c2c94a33ff211491c669902a0a256cb8cdb4
   "exclude": ["node_modules"]
 }
