@@ -105,6 +105,7 @@ export interface PixelForensicMetrics {
   rgResidualCorrelation: number;
   dynamicRangeClippedRatio: number;
   isAiGridResolution: boolean;
+  blockinessRatio: number;
 }
 
 export interface AiDetectionReport {
