@@ -1,3 +1,4 @@
+import { ChoDevBadge } from '@/components/ChoDevBadge';
 import { MetadataWorkbench } from '@/components/MetadataWorkbench';
 import {
   SEO_DESCRIPTION,
@@ -91,6 +92,7 @@ export default function HomePage() {
         }}
       />
       <MetadataWorkbench />
+      <ChoDevBadge />
     </>
   );
 }
